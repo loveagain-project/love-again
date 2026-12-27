@@ -51,3 +51,13 @@ PENYESUAIAN KEBIJAKAN DUKUNGAN KREATOR — 27 DESEMBER 2026
 - Status panel admin disederhanakan menjadi active, revoked, dan banned.
 - Draft SQL dan panduan admin disesuaikan; migrasi belum dijalankan dan belum diuji pada Supabase live.
 - Status banned di profil belum cukup untuk memblokir email pada Supabase Auth; penegakan backend masih harus dibangun.
+
+
+PERBAIKAN ANTARMUKA SINGLE DAN AKUN — 27 DESEMBER 2026
+- Empat kartu Single kini berupa tombol yang membuka panel refleksi: Kenali Diriku, My Boundaries, Know Your Worth, dan Relationship Readiness.
+- Isi refleksi dapat disimpan dan diedit kembali di browser/perangkat yang sama, dipisahkan berdasarkan ID akun jika sesi tersedia.
+- Ditambahkan menu akun dengan pilihan Ganti Mode dan Keluar dari akun; Keluar memanggil Supabase Auth signOut.
+- Pemeriksaan sintaks JavaScript menggunakan node --check berhasil.
+- Penyimpanan refleksi Single pada versi ini masih lokal di browser, belum tersinkron ke Supabase/perangkat lain.
+- Perbaikan kode ini belum dipublikasikan ke situs live. Deploy Netlify masih bergantung pada ketersediaan kuota akun.
+- Fitur Couple dan integrasi lintas perangkat belum dinyatakan selesai atau teruji hanya berdasarkan perubahan ini.

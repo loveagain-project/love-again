@@ -29,7 +29,7 @@
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><div><span class="eyebrow" id="date-label">RUANG BERSAMA</span><h1 id="page-title">Sedikit lebih dekat, hari ini.</h1></div><div class="top-actions"><button class="icon-button" title="Notifikasi">♡</button><button class="profile-button"><span class="tiny-avatar">R</span><span>Profil kita</span>⌄</button></div></header>
+      <header class="topbar"><div><span class="eyebrow" id="date-label">RUANG BERSAMA</span><h1 id="page-title">Sedikit lebih dekat, hari ini.</h1></div><div class="top-actions"><button class="icon-button" title="Notifikasi">♡</button><div class="account-menu-wrap"><button class="profile-button" id="la-profile-menu-button" type="button" aria-haspopup="true" aria-expanded="false"><span class="tiny-avatar">♡</span><span id="la-profile-label">Akun</span>⌄</button><div class="account-menu" id="la-account-menu" hidden><button type="button" data-page="mode-select">↔ Ganti Mode</button><button type="button" id="la-logout-button">Keluar dari akun</button></div></div></div></header>
 
       <section class="page" id="page-auth">
         <div class="mode-welcome auth-welcome">
@@ -84,11 +84,20 @@
         <div class="hero"><div class="hero-copy"><span class="pill light">LOVE YOURSELF FIRST</span><h2>Kamu juga layak<br><em>menjadi prioritas.</em></h2><p>Kenali kebutuhanmu, hargai batasmu, dan bangun hubungan yang sehat dimulai dari hubungan dengan diri sendiri.</p></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="heart-illustration">♥</div></div></div>
         <div class="section-heading"><div><span class="eyebrow">RUANG PERTUMBUHAN DIRI</span><h2>Mulai mengenal dirimu.</h2></div></div>
         <div class="quick-grid single-grid">
-          <article class="quick-card"><span class="quick-icon pink">♡</span><b>Kenali Diriku</b><small>Refleksi nilai, kebutuhan, dan hal yang membuatmu bertumbuh.</small></article>
-          <article class="quick-card"><span class="quick-icon peach">✧</span><b>My Boundaries</b><small>Kenali batas emosional, fisik, digital, waktu, dan sosial.</small></article>
-          <article class="quick-card"><span class="quick-icon lilac">✿</span><b>Know Your Worth</b><small>Bangun penghargaan diri tanpa harus membandingkan diri.</small></article>
-          <article class="quick-card"><span class="quick-icon sage">⌁</span><b>Relationship Readiness</b><small>Refleksi kesiapan membangun hubungan yang sehat.</small></article>
-        </div><p class="single-disclaimer">Bagian ini adalah kerangka awal. Refleksi dan penyimpanan akun akan diaktifkan pada tahap integrasi berikutnya.</p>
+          <button class="quick-card" type="button" data-single-tool="identity"><span class="quick-icon pink">♡</span><b>Kenali Diriku</b><small>Refleksi nilai, kebutuhan, dan hal yang membuatmu bertumbuh.</small><span class="single-open-hint">Buka refleksi →</span></button>
+          <button class="quick-card" type="button" data-single-tool="boundaries"><span class="quick-icon peach">✧</span><b>My Boundaries</b><small>Kenali batas emosional, fisik, digital, waktu, dan sosial.</small><span class="single-open-hint">Buka refleksi →</span></button>
+          <button class="quick-card" type="button" data-single-tool="worth"><span class="quick-icon lilac">✿</span><b>Know Your Worth</b><small>Bangun penghargaan diri tanpa harus membandingkan diri.</small><span class="single-open-hint">Buka refleksi →</span></button>
+          <button class="quick-card" type="button" data-single-tool="readiness"><span class="quick-icon sage">⌁</span><b>Relationship Readiness</b><small>Refleksi kesiapan membangun hubungan yang sehat.</small><span class="single-open-hint">Buka refleksi →</span></button>
+        </div>
+        <div class="single-reflection-panel" id="single-reflection-panel" hidden aria-live="polite">
+          <div class="single-reflection-head"><div><span class="eyebrow">RUANG REFLEKSI PRIBADI</span><h3 id="single-tool-title">Kenali Diriku</h3></div><button type="button" class="outline-button" id="single-close">Tutup</button></div>
+          <p id="single-tool-intro"></p>
+          <label for="single-reflection-input" id="single-tool-question">Tuliskan refleksimu</label>
+          <textarea id="single-reflection-input" rows="5" placeholder="Tulis dengan jujur. Tidak perlu sempurna..."></textarea>
+          <div class="single-reflection-actions"><button type="button" class="primary-button" id="single-reflection-save">Simpan refleksi ♡</button><span id="single-save-status" role="status"></span></div>
+          <div class="single-saved-entry" id="single-saved-entry"></div>
+          <small class="single-disclaimer">Refleksi disimpan di browser/perangkat ini, belum tersinkron ke akun atau perangkat lain. Kamu bisa mengubah dan menyimpannya kembali kapan saja.</small>
+        </div>
       </section>
       <section class="page active" id="page-home">
         <div class="hero">

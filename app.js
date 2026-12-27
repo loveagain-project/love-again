@@ -483,3 +483,47 @@ $("love-back-home")?.addEventListener("click",()=>go("home"));
   client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user?.id===OWNER_ID&&adminNav)adminNav.hidden=false;});
   setAuthMode("signin");
 })();
+
+
+/* Interaksi refleksi Single: penyimpanan lokal per akun pada perangkat ini. */
+(function setupSingleReflections(){
+  const definitions={
+    identity:{title:"Kenali Diriku",intro:"Luangkan waktu untuk memahami siapa dirimu, apa yang penting bagimu, dan kebutuhan yang sering kamu abaikan.",question:"Apa tiga nilai yang paling ingin kamu pegang dalam hidup, dan kapan kamu merasa paling menjadi dirimu sendiri?",placeholder:"Contoh: Aku merasa menjadi diriku sendiri ketika..."},
+    boundaries:{title:"My Boundaries",intro:"Batas pribadi membantu kamu menjaga rasa aman dan menghormati kebutuhan diri sendiri. Kamu berhak mengubah batas sesuai keadaan.",question:"Batas apa yang ingin kamu tegaskan dalam hubungan, keluarga, pertemanan, pekerjaan, atau ruang digital?",placeholder:"Contoh: Aku tidak nyaman jika... Aku ingin menyampaikan batas ini dengan cara..."},
+    worth:{title:"Know Your Worth",intro:"Nilai dirimu tidak ditentukan oleh perhatian, persetujuan, status hubungan, atau penilaian orang lain.",question:"Hal apa dari dirimu yang patut kamu hargai? Apa yang perlu berhenti kamu toleransi hanya agar diterima?",placeholder:"Aku menghargai diriku karena... Mulai sekarang aku tidak akan..."},
+    readiness:{title:"Relationship Readiness",intro:"Refleksi ini bukan tes lulus atau gagal. Tujuannya membantu kamu mengenali kesiapan, kebutuhan, dan hal yang masih ingin kamu bangun.",question:"Apakah kamu sudah mengenali kebutuhan, batas, cara berkomunikasi, dan hal yang ingin kamu capai sebelum membangun hubungan?",placeholder:"Aku merasa siap ketika... Hal yang masih ingin aku pelajari adalah..."}
+  };
+  const panel=$("single-reflection-panel"),input=$("single-reflection-input"),title=$("single-tool-title"),intro=$("single-tool-intro"),question=$("single-tool-question"),saved=$("single-saved-entry"),status=$("single-save-status");
+  if(!panel||!input)return;
+  let activeTool="";
+  const storageKey=()=>`la_single_reflection_${window.laCurrentUser?.id||"local"}`;
+  function readAll(){try{return JSON.parse(localStorage.getItem(storageKey())||"{}")}catch{return {}}}
+  function renderSaved(){const entry=readAll()[activeTool];saved.textContent=entry?`Refleksi terakhir disimpan ${new Date(entry.updatedAt).toLocaleString("id-ID")}\n\n${entry.text}`:"Belum ada refleksi tersimpan untuk bagian ini.";}
+  document.querySelectorAll("[data-single-tool]").forEach(card=>card.addEventListener("click",()=>{
+    activeTool=card.dataset.singleTool;const item=definitions[activeTool];if(!item)return;
+    title.textContent=item.title;intro.textContent=item.intro;question.textContent=item.question;input.placeholder=item.placeholder;
+    input.value=readAll()[activeTool]?.text||"";status.textContent="";renderSaved();panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});input.focus({preventScroll:true});
+  }));
+  $("single-close")?.addEventListener("click",()=>{panel.hidden=true;});
+  $("single-reflection-save")?.addEventListener("click",()=>{
+    if(!activeTool)return;const value=input.value.trim();if(!value){status.textContent="Tuliskan refleksimu terlebih dahulu.";return;}
+    const all=readAll();all[activeTool]={text:value,updatedAt:new Date().toISOString()};
+    try{localStorage.setItem(storageKey(),JSON.stringify(all));status.textContent="Refleksi berhasil disimpan ♡";renderSaved();}
+    catch(e){status.textContent="Penyimpanan perangkat penuh. Coba ringkas tulisanmu.";}
+  });
+})();
+
+/* Menu akun: tombol keluar benar-benar memanggil Supabase Auth signOut. */
+(function setupAccountMenu(){
+  const trigger=$("la-profile-menu-button"),menu=$("la-account-menu"),logout=$("la-logout-button");
+  if(!trigger||!menu)return;
+  trigger.addEventListener("click",e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;trigger.setAttribute("aria-expanded",String(open));});
+  document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!trigger.contains(e.target)){menu.hidden=true;trigger.setAttribute("aria-expanded","false");}});
+  menu.addEventListener("click",e=>{if(e.target.closest('[data-page="mode-select"]')){menu.hidden=true;trigger.setAttribute("aria-expanded","false");}});
+  logout?.addEventListener("click",async()=>{
+    logout.disabled=true;logout.textContent="Sedang keluar...";
+    try{if(typeof window.laSignOut!=="function")throw new Error("Fungsi keluar akun belum siap. Muat ulang halaman lalu coba lagi.");await window.laSignOut();menu.hidden=true;trigger.setAttribute("aria-expanded","false");}
+    catch(err){toast("Gagal keluar: "+(err.message||"Coba lagi."));}
+    finally{logout.disabled=false;logout.textContent="Keluar dari akun";}
+  });
+})();

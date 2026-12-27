@@ -7,3 +7,5 @@ node_modules/
 .netlify/
 *.log
 backup-sebelum-perbaikan/
+*.backup*
+docs/LOVE_AGAIN_BACKUP.json

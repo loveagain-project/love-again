@@ -90,3 +90,25 @@
 #la-auth-form[hidden] {
   display: none !important;
 }
+
+
+/* Single mode: kartu refleksi interaktif dan menu akun */
+.single-grid .quick-card{width:100%;font:inherit;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.single-grid .quick-card:focus-visible,.profile-button:focus-visible{outline:3px solid #d88ca5;outline-offset:3px}
+.single-open-hint{font-size:10px;color:#b45b7b;font-weight:700;margin-top:3px}
+.single-reflection-panel{margin-top:22px;padding:clamp(18px,3vw,28px);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.single-reflection-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.single-reflection-head h3{font:600 25px 'Playfair Display';margin:5px 0 12px;color:var(--ink)}
+.single-reflection-panel>p{font-size:12px;line-height:1.7;color:var(--muted)}
+.single-reflection-panel label{display:block;font-size:11px;font-weight:700;margin:16px 0 7px}
+.single-reflection-panel textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;font-size:13px;color:var(--ink);background:#fffaf9;resize:vertical}
+.single-reflection-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+#single-save-status{font-size:11px;color:#66856e}
+.single-saved-entry{margin-top:16px;padding:13px;border-radius:12px;background:#fff5f5;color:#705b65;font-size:12px;line-height:1.7;white-space:pre-wrap}
+.single-saved-entry:empty{display:none}
+.account-menu-wrap{position:relative}
+.account-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:185px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 30px #49303b20}
+.account-menu[hidden]{display:none}
+.account-menu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px;border-radius:8px;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.account-menu button:hover{background:#fff1f3}
+@media(max-width:650px){.single-reflection-head{align-items:flex-start}.single-reflection-head h3{font-size:21px}.single-reflection-actions .primary-button{width:100%}}
