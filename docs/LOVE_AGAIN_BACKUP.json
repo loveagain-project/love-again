@@ -1,0 +1,18 @@
+{
+    "couples": [],
+    "memories": [],
+    "messages": [],
+    "missions": [],
+    "profiles": [
+        {
+            "id": "210bd7fd-50c4-4460-9b1c-558890e414b2",
+            "avatar_url": null,
+            "created_at": "2026-12-27T00:50:53.197221+00:00",
+            "display_name": "Wine Febrianti"
+        }
+    ],
+    "subscriptions": [],
+    "couple_members": [],
+    "couple_invitations": [],
+    "mission_completions": []
+}

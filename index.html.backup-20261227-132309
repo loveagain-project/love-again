@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7f5">
+  <title>LOVE AGAIN ♡ — Jatuh cinta lagi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">♡</span><span>LOVE AGAIN<small>cinta yang diperbarui</small></span></a>
+      <div class="couple-mini" id="couple-status"><div class="avatar-pair"><span>♡</span></div><div><b>Ruang hubungan</b><small id="couple-status-text">Belum terhubung</small></div></div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Beranda</button>
+        <button class="nav-item" data-page="rematch"><span>♡</span> Kenalan Lagi</button>
+        <button class="nav-item" data-page="chat"><span>▤</span> Obrolan Berdua</button>
+        <button class="nav-item" data-page="missions"><span>✧</span> Misi Cinta</button>
+        <button class="nav-item" data-page="secret"><span>✉</span> Pertanyaan Rahasia</button>
+        <button class="nav-item" data-page="love-language"><span>♡</span> Tes Bahasa Cinta</button>
+        <button class="nav-item" data-page="companion"><span>☁</span> Teman Cerita AI</button>
+        <button class="nav-item" data-page="peace"><span>🕊</span> Ruang Damai</button>
+        <button class="nav-item" data-page="memories"><span>▧</span> Kenangan Kita</button>
+        <button class="nav-item" data-page="connections"><span>♡</span> Pasangan & Undangan</button>
+        <button class="nav-item" data-page="admin" id="la-admin-nav" hidden><span>⚙</span> Admin & Verifikasi</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="level-card"><div class="level-line"><span>Perjalanan kita</span><b>Level 2</b></div><div class="progress"><span style="width:38%"></span></div><small>190 / 500 Poin Cinta</small></div><button class="nav-item" data-page="mode-select"><span>↔</span> Ganti Mode</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow" id="date-label">RUANG BERSAMA</span><h1 id="page-title">Sedikit lebih dekat, hari ini.</h1></div><div class="top-actions"><button class="icon-button" title="Notifikasi">♡</button><button class="profile-button"><span class="tiny-avatar">R</span><span>Profil kita</span>⌄</button></div></header>
+
+      <section class="page" id="page-auth">
+        <div class="mode-welcome auth-welcome">
+          <span class="eyebrow">LOVE AGAIN · RUANG YANG AMAN</span>
+          <h2>Mulai dari dirimu,<br><em>masuk dengan akunmu.</em></h2>
+          <p>Buat akun pribadi agar perjalanan Single dan Couple tersimpan pada akun yang benar, bukan hanya di browser.</p>
+          <div class="auth-card">
+            <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="signin">Masuk</button><button type="button" class="auth-tab" data-auth-tab="signup">Buat akun</button></div>
+            <form id="la-auth-form">
+              <label for="la-auth-name" id="la-auth-name-label" hidden>Nama panggilan</label>
+              <input id="la-auth-name" type="text" maxlength="40" autocomplete="name" placeholder="Nama panggilan" hidden>
+              <div id="la-social-fields" hidden>
+                <label for="la-auth-instagram">Username Instagram</label>
+                <input id="la-auth-instagram" type="text" maxlength="30" autocomplete="off" placeholder="@username Instagram">
+                <label for="la-auth-tiktok">Username TikTok</label>
+                <input id="la-auth-tiktok" type="text" maxlength="30" autocomplete="off" placeholder="@username TikTok">
+                <div class="social-consent-note">
+                  <p><strong>Yuk, dukung LOVE AGAIN ♡</strong><br>Platform ini kami hadirkan secara gratis. Dukungan sederhana darimu berarti besar bagi kami. Jangan lupa ikuti akun resmi kami:</p>
+                  <p><strong>Instagram:</strong> @loveagainbywr<br><strong>TikTok:</strong> @winebikinlagu</p>
+                  <p>Kami dapat melakukan pemeriksaan secara berkala. Jika akun belum mengikuti akun resmi, kami akan menyampaikan pengingat terlebih dahulu. Dalam kondisi tertentu, akses dapat dinonaktifkan sesuai ketentuan penggunaan. Jangan masukkan kata sandi atau kode OTP media sosial.</p>
+                </div>
+              </div>
+              <label for="la-auth-email">Email</label><input id="la-auth-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+              <label for="la-auth-password">Kata sandi</label><input id="la-auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Minimal 8 karakter" required>
+              <button class="primary-button" id="la-auth-submit" type="submit">Masuk ke LOVE AGAIN ♡</button>
+              <p class="auth-feedback" id="la-auth-feedback" role="status"></p>
+            </form>
+            <small>Dengan membuat akun, kamu menyetujui pemeriksaan username media sosial secara manual sesuai penjelasan di atas. Gunakan email milikmu sendiri dan jangan bagikan kata sandi atau kode verifikasi.</small>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-mode-select">
+        <div class="mode-welcome"><span class="eyebrow">SELAMAT DATANG DI LOVE AGAIN</span><h2>Mulai dari dirimu,<br><em>atau tumbuh bersama.</em></h2><p>LOVE AGAIN adalah ruang untuk mengenal diri sendiri dan merawat hubungan yang sudah kamu pilih.</p>
+          <div class="mode-choice-grid">
+            <button class="mode-choice" type="button" data-mode-choice="single"><span>♡</span><b>Single</b><small>Fokus mengenal diri, membangun batas sehat, dan menumbuhkan rasa berharga.</small><strong>Masuk ke ruang diri →</strong></button>
+            <button class="mode-choice" type="button" data-mode-choice="couple"><span>♡♡</span><b>Couple</b><small>Ruang privat untuk kamu dan pasangan yang sudah saling menyetujui undangan.</small><strong>Masuk ke ruang berdua →</strong></button>
+          </div><small class="mode-footnote">Tidak ada pencarian orang asing, swipe orang baru, atau dating publik.</small>
+        </div>
+      </section>
+      <section class="page" id="page-single">
+        <div class="hero"><div class="hero-copy"><span class="pill light">LOVE YOURSELF FIRST</span><h2>Kamu juga layak<br><em>menjadi prioritas.</em></h2><p>Kenali kebutuhanmu, hargai batasmu, dan bangun hubungan yang sehat dimulai dari hubungan dengan diri sendiri.</p></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="heart-illustration">♥</div></div></div>
+        <div class="section-heading"><div><span class="eyebrow">RUANG PERTUMBUHAN DIRI</span><h2>Mulai mengenal dirimu.</h2></div></div>
+        <div class="quick-grid single-grid">
+          <article class="quick-card"><span class="quick-icon pink">♡</span><b>Kenali Diriku</b><small>Refleksi nilai, kebutuhan, dan hal yang membuatmu bertumbuh.</small></article>
+          <article class="quick-card"><span class="quick-icon peach">✧</span><b>My Boundaries</b><small>Kenali batas emosional, fisik, digital, waktu, dan sosial.</small></article>
+          <article class="quick-card"><span class="quick-icon lilac">✿</span><b>Know Your Worth</b><small>Bangun penghargaan diri tanpa harus membandingkan diri.</small></article>
+          <article class="quick-card"><span class="quick-icon sage">⌁</span><b>Relationship Readiness</b><small>Refleksi kesiapan membangun hubungan yang sehat.</small></article>
+        </div><p class="single-disclaimer">Bagian ini adalah kerangka awal. Refleksi dan penyimpanan akun akan diaktifkan pada tahap integrasi berikutnya.</p>
+      </section>
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill light">RUANG COUPLE</span><h2>Rawat hubungan<br><em>dengan sadar</em> setiap hari.</h2><p>Ruang berdua akan aktif setelah dua akun terhubung dan sama-sama menyetujui undangan.</p><button class="primary-button" data-go="rematch">Kenali satu sama lain lagi <span>→</span></button></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="heart-illustration">♥</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">♡</span><div class="floating-note">tetap jadi<br><b>orang favoritku</b></div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">PENGINGAT KECIL HARI INI</span><h2>Momen kecil, cinta yang besar.</h2></div><span class="soft-tag">Hari bersama ♡</span></div>
+        <div class="dashboard-grid">
+          <article class="feature-card mission-highlight"><div class="card-top"><span class="round-icon">✧</span><span class="soft-tag">+30 POIN CINTA</span></div><span class="eyebrow">MISI HARI INI</span><h3>Tanyakan sesuatu<br>yang belum pernah kamu tanyakan.</h3><p>Temukan satu cerita pasangan yang belum pernah kamu dengar.</p><button class="text-button" data-go="missions">Buka misi hari ini →</button><div class="decor-heart">♡</div></article>
+          <article class="feature-card journey-card"><span class="eyebrow">PERJALANAN CINTA KITA</span><div class="journey-number">02 <small>/ 05</small></div><h3>Semakin Dekat</h3><p>Kalian sedang belajar memahami hal-hal kecil yang berarti.</p><div class="progress"><span style="width:38%"></span></div><small>190 poin lagi menuju level berikutnya</small></article>
+          <article class="feature-card quote-card"><span class="quote-mark">“</span><p>Aku tidak ingin mengenal orang baru. Aku ingin terus menemukan hal baru dari orang yang sama.</p><small>— Catatan kecil untuk kita</small></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">JELAJAHI RUANG KITA</span><h2>Apa yang ingin kita lakukan bersama?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="rematch"><span class="quick-icon pink">♡</span><b>Kenalan Lagi</b><small>Jatuh cinta pada orang yang sama</small></button>
+          <button class="quick-card" data-go="chat"><span class="quick-icon peach">☏</span><b>Obrolan Berdua</b><small>Obrolan lebih dari sekadar “bagaimana harimu?”</small></button>
+          <button class="quick-card" data-go="missions"><span class="quick-icon lilac">✧</span><b>Misi Kencan</b><small>Buat hari biasa terasa istimewa</small></button>
+          <button class="quick-card" data-go="peace"><span class="quick-icon sage">🕊</span><b>Ruang Damai</b><small>Pahami sebelum menanggapi</small></button>
+          <button class="quick-card" data-go="love-language"><span class="quick-icon lilac">♡</span><b>Tes Bahasa Cinta</b><small>Kenali cara kalian merasa dicintai</small></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-rematch"><div class="intro-row"><div><span class="eyebrow">PERJALANAN BERDUA</span><h2>Kenalan Lagi</h2><p>Aktivitas hanya terbuka untuk dua akun yang sudah terhubung dan saling menyetujui.</p></div></div><div class="side-note blush-note"><h3>Ruang ini belum terhubung.</h3><p>Masuk ke Pasangan & Undangan untuk menyiapkan koneksi akun. Tidak ada swipe orang asing atau profil publik di LOVE AGAIN.</p><button class="outline-button" data-go="connections">Atur undangan pasangan</button></div></section>
+
+      <section class="page" id="page-chat">
+        <div class="chat-layout"><div class="chat-panel"><div class="chat-head"><div class="avatar-pair"><span>♡</span></div><div><b>Ruang pribadi</b><small>Menunggu koneksi akun pasangan</small></div><span class="soft-tag">Belum terhubung</span></div><div class="chat-messages" id="chat-messages"><div class="day-divider">RUANG PRIVAT</div><div class="side-note blush-note"><h3>Belum ada percakapan.</h3><p>Chat akan aktif setelah pasangan terhubung melalui dua akun.</p></div></div><form class="chat-compose" id="chat-form"><button type="button" class="compose-plus" id="prompt-button">＋</button><input id="chat-input" placeholder="Tulis sesuatu yang manis..." autocomplete="off"><button class="send-button" type="submit">Kirim ↑</button></form></div><aside class="chat-aside"><span class="eyebrow">SEDIKIT BANTUAN</span><h3>Kata-kata bisa mendekatkan kalian.</h3><p>Kalau bingung mau mulai dari mana, ambil satu kartu percakapan.</p><button class="outline-button" data-go="secret">Coba Pertanyaan Rahasia</button><div class="privacy-note">🔒 Percakapan ini adalah ruang privat. AI tidak membaca chat secara otomatis.</div></aside></div>
+      </section>
+
+      <section class="page" id="page-missions">
+        <div class="intro-row"><div><span class="eyebrow">BERMAIN, TERHUBUNG, ULANGI</span><h2>Misi kecil untuk berdua.</h2><p>Tidak harus mahal atau rumit. Yang penting, kalian hadir untuk satu sama lain.</p></div><span class="soft-tag">Tantangan mingguan</span></div>
+        <div class="mission-grid"><article class="mission-tile featured"><span class="mission-emoji">☕</span><span class="soft-tag">HARI INI · +30 POIN</span><h3>Kencan Pagi Santai</h3><p>Luangkan 20 menit untuk minum bersama tanpa membuka ponsel.</p><button class="primary-button mission-complete">Tandai selesai</button></article><article class="mission-tile"><span class="mission-emoji">💌</span><span class="soft-tag">MUDAH · +20 POIN</span><h3>Satu Hal Manis</h3><p>Kirim satu pesan yang menjelaskan hal yang kamu syukuri dari pasangan.</p><button class="text-button mission-complete">Selesaikan misi →</button></article><article class="mission-tile"><span class="mission-emoji">🎧</span><span class="soft-tag">COCOK UNTUK LDR · +25 POIN</span><h3>Lagu Cerita Kita</h3><p>Pilih satu lagu yang mengingatkanmu pada perjalanan kalian.</p><button class="text-button mission-complete">Selesaikan misi →</button></article><article class="mission-tile"><span class="mission-emoji">🌙</span><span class="soft-tag">TANTANGAN GRATIS</span><h3>Kencan Impian Tengah Malam</h3><p>Rancang kencan impian yang belum pernah kalian lakukan.</p><button class="text-button mission-complete">Selesaikan misi →</button></article></div>
+      </section>
+
+      <section class="page" id="page-secret">
+        <div class="secret-wrap"><span class="eyebrow">HANYA KAMU YANG TAHU JAWABANNYA</span><h2>Dua hati, satu pertanyaan.</h2><p>Jawab secara pribadi. Jawaban akan dibuka setelah kalian berdua selesai.</p><div class="secret-card"><span class="question-count">PERTANYAAN 01 · SEMAKIN DEKAT</span><div class="big-quote">“</div><h3>Hal sederhana apa yang bisa membuat harimu terasa jauh lebih baik?</h3><textarea id="secret-answer" placeholder="Tulis jawabanmu dengan jujur..."></textarea><button class="primary-button" id="secret-submit">Simpan jawabanku ♡</button><small class="muted">Demo: jawaban tersimpan di perangkat ini saja, belum dibagikan ke pasangan.</small></div></div>
+      </section>
+
+      <section class="page" id="page-love-language">
+        <div class="intro-row"><div><span class="eyebrow">KENALI CARA KITA MENCINTAI</span><h2>Tes Bahasa Cinta</h2><p>Pilih respons yang paling menggambarkan hal yang membuatmu merasa dicintai. Kerjakan sendiri-sendiri, lalu bandingkan hasil bersama pasangan.</p></div><span class="soft-tag">15 pertanyaan</span></div>
+        <div class="feature-card" style="max-width:900px;margin:0 auto 22px;padding:clamp(20px,4vw,34px)">
+          <div id="love-test-intro"><span class="eyebrow">SEBELUM MEMULAI</span><h3>Lima cara menerima dan menunjukkan kasih sayang</h3><p>Hasil tes ini adalah bahan refleksi, bukan diagnosis atau label permanen. Kebutuhan setiap orang bisa berubah sesuai situasi.</p><ul style="line-height:1.9;padding-left:22px;margin:14px 0"><li><b>Kata-kata afirmasi:</b> merasa dihargai melalui ucapan.</li><li><b>Waktu berkualitas:</b> mendapat perhatian penuh.</li><li><b>Menerima hadiah:</b> merasa diingat melalui pemberian bermakna.</li><li><b>Tindakan pelayanan:</b> dibantu melalui tindakan nyata.</li><li><b>Sentuhan fisik:</b> merasa dekat melalui sentuhan yang disepakati.</li></ul><button class="primary-button" id="start-love-test">Mulai tes ♡</button></div>
+          <div id="love-test-quiz" hidden><div class="card-top"><span class="eyebrow" id="love-question-number">PERTANYAAN 1 DARI 15</span><span class="soft-tag" id="love-question-progress">0% selesai</span></div><div class="progress" style="margin:12px 0 22px"><span id="love-progress-bar" style="width:0%"></span></div><h3 id="love-question-text" style="margin-bottom:18px"></h3><div id="love-options" style="display:grid;gap:10px"></div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:22px"><button class="outline-button" id="love-prev" type="button">Sebelumnya</button><button class="primary-button" id="love-next" type="button" disabled>Berikutnya →</button></div></div>
+          <div id="love-test-result" hidden><span class="eyebrow">HASIL REFLEKSI KAMU</span><h3 id="love-result-title">Bahasa cintamu</h3><p id="love-result-description"></p><div id="love-score-list" style="display:grid;gap:12px;margin:22px 0"></div><p class="muted">Hasil tersimpan di browser/perangkat ini saja. Belum dibagikan ke pasangan atau disinkronkan ke akun.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary-button" id="love-retake" type="button">Ulangi tes</button><button class="outline-button" id="love-back-home" type="button">Kembali ke beranda</button></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-companion">
+        <div class="ai-layout"><div class="ai-intro"><span class="eyebrow">RUANG NYAMAN UNTUK BERCERITA</span><h2>Terkadang, kamu hanya butuh seseorang yang mau mendengarkan.</h2><p>AI Companion membantu kamu mengeksplorasi perasaan, menyusun pikiran, dan menemukan cara menyampaikan sesuatu dengan lebih hangat.</p><div class="ai-disclaimer">♡ AI bukan psikolog atau pengganti bantuan profesional. Kamu mengontrol apa yang ingin dibagikan.</div></div><div class="ai-chat"><div class="ai-chat-head"><span class="ai-orb">✧</span><div><b>Teman Cerita Cinta</b><small>Simulasi percakapan · Belum terhubung ke AI</small></div></div><div class="ai-response" id="ai-response">Hai, aku di sini untuk mendengarkan. Apa yang sedang memenuhi pikiranmu hari ini?</div><div class="suggestions"><button class="suggestion">Aku ingin lebih dekat</button><button class="suggestion">Aku sulit mengungkapkan perasaan</button><button class="suggestion">Bantu aku memahami diriku</button></div><form id="ai-form" class="ai-compose"><input id="ai-input" placeholder="Ceritakan apa yang kamu rasakan..."><button class="send-button">Kirim ↑</button></form></div></div>
+      </section>
+
+      <section class="page" id="page-peace">
+        <div class="peace-hero"><span class="eyebrow">JEDA · DENGARKAN · PAHAMI</span><h2>Mari beri ruang untuk<br><em>saling memahami.</em></h2><p>Ruang aman untuk menyampaikan perasaan tanpa saling menyerang. Tidak ada perlombaan mencari siapa yang benar.</p></div><div class="peace-steps"><article><span>01</span><h3>Kenali perasaan</h3><p>Pilih apa yang sedang kamu rasakan.</p></article><article><span>02</span><h3>Ceritakan versimu</h3><p>Ceritakan kejadian dari sudut pandangmu.</p></article><article><span>03</span><h3>Saling mendengarkan</h3><p>Berikan ruang untuk pasangan berbicara.</p></article><article><span>04</span><h3>Temukan langkah berikutnya</h3><p>Sepakati langkah kecil yang realistis.</p></article></div><div class="peace-form"><h3>Apa yang sedang kamu rasakan?</h3><div class="feeling-options"><button class="feeling">😔 Sedih</button><button class="feeling">😤 Marah</button><button class="feeling">💭 Kecewa</button><button class="feeling">🥺 Kesepian</button><button class="feeling">😶 Bingung</button></div><textarea id="peace-story" placeholder="Ceritakan apa yang terjadi. Fokus pada perasaan dan kebutuhanmu..."></textarea><button class="primary-button" id="peace-submit">Bantu aku menyusun kata ♡</button><div class="muted" id="peace-result"></div><p class="safety-note">Jika ada ancaman, kekerasan, atau kamu merasa tidak aman, utamakan keselamatan dan cari bantuan manusia tepercaya atau layanan darurat. Fitur ini bukan layanan krisis.</p></div>
+      </section>
+
+      <section class="page" id="page-memories">
+        <div class="intro-row"><div><span class="eyebrow">CERITA KITA, KEPINGAN DEMI KEPINGAN</span><h2>Kenangan yang kita simpan.</h2><p>Setiap hubungan punya cerita yang layak disimpan.</p></div><button class="primary-button" id="add-memory">＋ Tambah kenangan</button></div><div class="memory-grid" id="memory-grid"><article class="memory-card memory-one"><div class="memory-image">☀️</div><div><span class="eyebrow">HARI YANG DIKENANG</span><h3>Hari yang cerah bersama</h3><p>Hari sederhana yang ternyata jadi kenangan favorit.</p><small>Kenangan demo · Baru saja</small></div></article><article class="memory-card memory-two"><div class="memory-image">🌷</div><div><span class="eyebrow">KEJUTAN KECIL</span><h3>Bunga tanpa alasan</h3><p>Karena hal kecil juga bisa berarti besar.</p><small>Kenangan demo · Sebelumnya</small></div></article></div></section>
+
+      <section class="page" id="page-connections">
+        <div class="premium-header"><span class="eyebrow">RUANG HUBUNGAN KALIAN</span><h2>Setiap hubungan punya ruangnya sendiri.</h2><p>Satu akun dapat memiliki maksimal dua ruang hubungan. Setiap ruang dibuat terpisah agar chat, misi, dan kenangan tidak tercampur.</p></div>
+        <div class="connection-panel">
+          <div class="connection-summary"><div><span class="eyebrow">BATAS UNDANGAN</span><h3><span id="la-partner-count">0</span> dari 2 slot digunakan</h3><p>Maksimal dua pasangan aktif atau undangan yang masih menunggu.</p></div><span class="connection-heart">♡</span></div>
+          <div id="la-partner-list" class="partner-list"><div class="partner-empty">Belum ada undangan di perangkat ini.</div></div>
+          <form id="la-invite-form" class="invite-form"><label for="la-partner-email">Email pasangan</label><div class="invite-input-row"><input id="la-partner-email" type="email" placeholder="nama@email.com" required><button class="primary-button" type="submit">Buat undangan ♡</button></div><small>Prototype: undangan hanya dicatat di browser ini. Email belum dikirim dan akun belum terhubung.</small></form>
+          <p class="la-payment-note">Privasi: setiap ruang hubungan dirancang terpisah. Pasangan pada satu ruang tidak dapat melihat chat atau kenangan dari ruang lainnya.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="premium-header"><span class="eyebrow">KHUSUS PEMILIK LOVE AGAIN</span><h2>Verifikasi akses pengguna.</h2><p>Periksa username Instagram dan TikTok secara manual. Pengguna memperoleh akses setelah pendaftaran dan konfirmasi email (jika diaktifkan). Jika belum mengikuti akun resmi, sampaikan pengingat terlebih dahulu. Admin dapat menonaktifkan akses bila diperlukan.</p></div>
+        <div class="admin-toolbar"><input id="la-admin-search" type="search" placeholder="Cari nama, email, atau username..."><button class="outline-button" id="la-admin-refresh" type="button">Muat ulang</button></div>
+        <p class="admin-feedback" id="la-admin-feedback" role="status">Panel admin memerlukan sesi pemilik dan migrasi database yang sudah diterapkan.</p>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Pengguna</th><th>Instagram</th><th>TikTok</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="la-admin-users"><tr><td colspan="5">Belum ada data dimuat.</td></tr></tbody></table></div>
+        <small class="admin-privacy-note">Pemeriksaan follow dilakukan manual oleh pemilik. Jangan meminta atau menyimpan kata sandi, OTP, maupun token media sosial. Status akses harus diputuskan berdasarkan pemeriksaan yang benar.</small>
+      </section>
+
+      <footer>Dibuat dengan sedikit cinta ♡ <span>LOVE AGAIN · VERSI DEMO</span></footer>
+    </main>
+  </div>
+
+  <div class="partner-setup-backdrop" id="partner-setup" aria-modal="true" role="dialog" aria-labelledby="partner-setup-title">
+    <div class="partner-setup-card">
+      <span class="eyebrow">SELAMAT DATANG DI LOVE AGAIN</span>
+      <h2 id="partner-setup-title">Kenalan dengan dirimu terlebih dahulu</h2>
+      <p>Lengkapi profilmu. Pasanganmu akan melihat foto, nama, dan bio ini saat kalian saling mengenal kembali.</p>
+      <div class="partner-photo-preview" id="partner-photo-preview"><span>♡</span></div>
+      <label class="upload-photo-button" for="partner-photo-input">Unggah foto dirimu</label>
+      <input id="partner-photo-input" type="file" accept="image/*" hidden>
+      <label class="partner-name-label" for="partner-display-name">Nama panggilanmu</label>
+      <input id="partner-display-name" type="text" maxlength="40" placeholder="Contoh: Reza" class="partner-name-input">
+      <label class="partner-name-label" for="la-self-bio">Bio singkat tentang dirimu</label><textarea id="la-self-bio" class="partner-name-input" rows="3" maxlength="240" placeholder="Ceritakan pekerjaan, hobi, atau hal menarik tentang dirimu..."></textarea><button class="primary-button" id="save-partner-profile" type="button" disabled>Simpan profilku ♡</button>
+      <small>Profil disimpan di browser perangkat ini pada versi demo. Belum tersimpan online atau tersinkron ke akun.</small>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="match-modal"><div class="match-modal"><div class="match-hearts">♡ ♥ ♡</div><span class="eyebrow">PILIHAN TERBAIK, SELALU</span><h2>KALIAN COCOK!</h2><p>Kamu kembali memilih orang yang sama.</p><div class="avatar-pair big"><span>♡</span></div><p class="match-quote">“Dari sekian banyak manusia, aku tetap memilih kamu.”</p><button class="primary-button" id="close-match">Ayo saling mengenal lagi ♡</button></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

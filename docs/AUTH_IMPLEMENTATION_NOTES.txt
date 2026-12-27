@@ -1,0 +1,25 @@
+LOVE AGAIN — CATATAN IMPLEMENTASI AUTENTIKASI
+Status: kode awal ditambahkan ke salinan kerja; belum diuji live.
+
+Yang ditambahkan:
+1. Halaman auth dengan tab Masuk dan Buat akun.
+2. Supabase Auth signUp dengan metadata display_name.
+3. Supabase Auth signInWithPassword.
+4. Pemantauan sesi dengan getSession dan onAuthStateChange.
+5. Pembacaan profil sendiri dari public.profiles.
+6. Setelah sesi aktif, pengguna diarahkan ke pilihan mode.
+
+Yang belum dilakukan:
+- Uji pendaftaran dengan email konfirmasi aktif/nonaktif.
+- Uji login dan logout pada dua akun berbeda.
+- Pemulihan kata sandi dan verifikasi email.
+- Pengelolaan profil lengkap dan unggah avatar ke Storage.
+- Pembuatan ruang couple melalui RPC create_my_couple().
+- Pembuatan dan penerimaan kode undangan melalui RPC create_couple_invitation() dan accept_couple_invitation().
+- Uji RLS dan batas dua anggota.
+
+Catatan keamanan:
+- Tidak meminta atau menyimpan password pengguna di luar Supabase Auth.
+- Jangan pernah menaruh service_role/secret key di frontend.
+- Publishable key boleh berada di frontend, tetapi semua akses data harus dilindungi RLS.
+- Belum ada SQL yang dijalankan atau database yang diubah.

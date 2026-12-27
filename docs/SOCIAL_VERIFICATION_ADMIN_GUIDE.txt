@@ -1,0 +1,25 @@
+LOVE AGAIN — DUKUNGAN KREATOR DAN PEMERIKSAAN MANUAL
+
+Pesan untuk pengguna saat pendaftaran
+LOVE AGAIN hadir secara gratis. Pengguna diajak mengikuti akun resmi sebagai bentuk dukungan sederhana kepada kreator:
+- Instagram: @loveagainbywr
+- TikTok: @winebikinlagu
+
+Pemeriksaan dilakukan secara manual dan berkala. Jika akun belum mengikuti akun resmi, pengelola menyampaikan pengingat terlebih dahulu. Jangan pernah meminta password, OTP, atau token media sosial.
+
+Alur akses
+- Status profil baru: active. Pengguna tidak perlu menunggu persetujuan follow untuk mulai menggunakan aplikasi setelah pendaftaran/konfirmasi email sesuai pengaturan Supabase Auth.
+- Admin melakukan pemeriksaan manual setelah pengguna dapat mengakses aplikasi.
+- Jika belum mengikuti, admin dapat menyampaikan pengingat secara pribadi.
+- Jika diperlukan, admin dapat mengubah status menjadi revoked (akses dinonaktifkan) atau banned (email diblokir pada lapisan aplikasi).
+
+Status profil
+- active: akses aplikasi aktif.
+- revoked: akses aplikasi dinonaktifkan.
+- banned: email terdaftar diblokir oleh aplikasi.
+
+Batasan penting
+- Tidak ada pemeriksaan follow otomatis dari Instagram/TikTok.
+- Status banned pada tabel profil saja belum mencegah pembuatan akun baru dengan email berbeda; perlindungan email harus ditegakkan di backend/auth hook atau Edge Function.
+- Pencabutan akses saat sesi sedang terbuka perlu pengamanan backend pada setiap operasi data dan mekanisme pemeriksaan sesi berkala/realtime.
+- Draft migrasi SQL BELUM dijalankan pada proyek Supabase. UUID admin di dalam SQL harus diverifikasi sebelum migrasi.

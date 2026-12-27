@@ -1,0 +1,197 @@
+LOVE AGAIN — CATATAN CADANGAN STRUKTUR DATABASE
+Tanggal pemeriksaan: 27 Desember 2026
+Proyek Supabase: LOVE AGAIN
+
+PENTING
+Dokumen ini adalah catatan struktur berdasarkan hasil audit yang diberikan di percakapan.
+Dokumen ini BUKAN dump/backup SQL lengkap dan tidak dapat dipakai langsung untuk memulihkan proyek.
+Jangan jalankan isi dokumen ini sebagai SQL.
+Data isi tabel disimpan terpisah dalam LOVE_AGAIN_BACKUP.json.
+
+============================================================
+1. DAFTAR TABEL DAN KOLOM
+============================================================
+
+public.profiles
+- id uuid NOT NULL PRIMARY KEY, FK -> auth.users(id)
+- display_name text NULL
+- avatar_url text NULL
+- created_at timestamptz DEFAULT now()
+
+public.couples
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- created_by uuid NOT NULL, FK -> auth.users(id)
+- created_at timestamptz DEFAULT now()
+
+public.couple_members
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- couple_id uuid NOT NULL, FK -> couples(id) ON DELETE CASCADE
+- user_id uuid NOT NULL UNIQUE, FK -> auth.users(id) ON DELETE CASCADE
+- role text NOT NULL DEFAULT 'partner', CHECK role IN ('owner','partner')
+- joined_at timestamptz DEFAULT now()
+
+public.couple_invitations
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- couple_id uuid NOT NULL, FK -> couples(id) ON DELETE CASCADE
+- code text NOT NULL UNIQUE
+- created_by uuid NOT NULL, FK -> auth.users(id)
+- accepted_by uuid NULL, FK -> auth.users(id)
+- expires_at timestamptz NOT NULL DEFAULT now() + interval '7 days'
+- created_at timestamptz DEFAULT now()
+
+public.messages
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- couple_id uuid NOT NULL, FK -> couples(id) ON DELETE CASCADE
+- sender_id uuid NOT NULL, FK -> auth.users(id)
+- body text NOT NULL, CHECK char_length(body) BETWEEN 1 AND 5000
+- created_at timestamptz DEFAULT now()
+
+public.missions
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- title text NOT NULL
+- description text NULL
+- category text DEFAULT 'daily'
+- xp_reward integer NOT NULL DEFAULT 10
+- access_tier text NOT NULL DEFAULT 'free', CHECK access_tier IN ('free','plus')
+- is_active boolean DEFAULT true
+- created_at timestamptz DEFAULT now()
+
+public.mission_completions
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- couple_id uuid NOT NULL, FK -> couples(id) ON DELETE CASCADE
+- mission_id uuid NOT NULL, FK -> missions(id)
+- user_id uuid NOT NULL, FK -> auth.users(id)
+- completed_at timestamptz DEFAULT now()
+
+public.memories
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- couple_id uuid NOT NULL, FK -> couples(id) ON DELETE CASCADE
+- created_by uuid NOT NULL, FK -> auth.users(id)
+- title text NOT NULL
+- description text NULL
+- image_path text NULL
+- memory_date date NULL
+- created_at timestamptz DEFAULT now()
+
+public.subscriptions
+- id uuid NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()
+- couple_id uuid NOT NULL UNIQUE, FK -> couples(id) ON DELETE CASCADE
+- plan text NOT NULL DEFAULT 'free', CHECK plan IN ('free','plus','forever')
+- status text NOT NULL DEFAULT 'active', CHECK status IN ('active','expired','cancelled','pending')
+- started_at timestamptz DEFAULT now()
+- expires_at timestamptz NULL
+- created_at timestamptz DEFAULT now()
+
+============================================================
+2. FUNGSI DATABASE YANG TERDETEKSI
+============================================================
+
+create_my_couple()
+- Membutuhkan pengguna login.
+- Menolak pengguna yang sudah ada di couple_members.
+- Membuat record couples dan couple_members dengan role owner.
+- Membuat record subscriptions plan free.
+- Mengembalikan couple_id.
+
+create_couple_invitation()
+- Membutuhkan login dan keanggotaan pasangan.
+- Memeriksa jumlah anggota agar tidak lebih dari dua.
+- Membuat kode undangan acak 8 karakter.
+- Kode undangan berlaku mengikuti expires_at (default 7 hari).
+
+accept_couple_invitation(p_code text)
+- Membutuhkan login.
+- Menolak pengguna yang sudah menjadi anggota pasangan.
+- Memeriksa kode undangan belum diterima dan belum kedaluwarsa.
+- Memeriksa jumlah anggota kurang dari dua.
+- Menambahkan pengguna sebagai partner dan mengisi accepted_by.
+
+is_couple_member(target_id uuid)
+- Memeriksa apakah auth.uid() adalah anggota couple_id yang diberikan.
+
+can_view_profile(target_user uuid)
+- Mengizinkan pengguna melihat profil sendiri atau profil anggota pasangan yang sama.
+
+handle_new_user()
+- Trigger function untuk membuat record profiles setelah pengguna baru dibuat di auth.users.
+- Mengambil display_name dari raw_user_meta_data.
+
+rls_auto_enable()
+- Event trigger untuk mengaktifkan RLS pada tabel baru di schema public.
+
+Trigger yang terdeteksi:
+- on_auth_user_created
+- Tabel: auth.users
+- AFTER INSERT
+- EXECUTE FUNCTION handle_new_user()
+
+============================================================
+3. STATUS RLS DAN POLICY YANG TERDETEKSI
+============================================================
+
+RLS aktif pada semua 9 tabel:
+profiles, couples, couple_members, couple_invitations, messages,
+missions, mission_completions, memories, subscriptions.
+
+Policies yang terdeteksi:
+
+profiles
+- UPDATE: Update own profile; id = auth.uid()
+- SELECT: View own and partner profile; menggunakan can_view_profile(id)
+
+couples
+- SELECT: View own couple; menggunakan is_couple_member(id)
+
+couple_members
+- SELECT: View couple members; menggunakan is_couple_member(couple_id)
+
+couple_invitations
+- SELECT: View own invitations; created_by = auth.uid()
+
+messages
+- DELETE: Delete own messages; sender_id = auth.uid() AND is_couple_member(couple_id)
+- INSERT: Send couple messages; sender_id = auth.uid() AND is_couple_member(couple_id)
+- SELECT: Read couple messages; is_couple_member(couple_id)
+
+missions
+- SELECT: View active missions; is_active = true
+
+mission_completions
+- INSERT: Complete own mission; user_id = auth.uid() AND is_couple_member(couple_id)
+- SELECT: View couple mission progress; is_couple_member(couple_id)
+
+memories
+- DELETE: Delete own memories; created_by = auth.uid() AND is_couple_member(couple_id)
+- UPDATE: Edit own memories; created_by = auth.uid() AND is_couple_member(couple_id)
+- INSERT: Add couple memories; created_by = auth.uid() AND is_couple_member(couple_id)
+- SELECT: View couple memories; is_couple_member(couple_id)
+
+subscriptions
+- SELECT: View couple subscription; is_couple_member(couple_id)
+
+============================================================
+4. CATATAN AUDIT DAN PEKERJAAN LANJUTAN
+============================================================
+
+- Berdasarkan snapshot isi tabel, profiles memiliki 1 record.
+- Berdasarkan snapshot isi tabel, 8 tabel lainnya kosong pada saat pemeriksaan.
+- Semua 9 tabel lama memiliki RLS aktif.
+- Belum terlihat policy untuk INSERT couples/couple_members dan penerimaan invitation secara langsung; fungsi SECURITY DEFINER digunakan untuk alur tertentu.
+- Perlu meninjau concurrency pada penerimaan undangan dan batas dua anggota.
+- couple_members.user_id UNIQUE membatasi satu user hanya berada di satu pasangan pada satu waktu.
+- Belum ada status hubungan aktif/berakhir pada tabel couples.
+- missions.access_tier masih mengenal nilai plus.
+- subscriptions masih memiliki plan plus dan forever.
+- create_my_couple() masih membuat record subscriptions plan free.
+- Belum ada trigger umum yang terdeteksi pada schema public; trigger auth.users on_auth_user_created sudah terdeteksi.
+- Audit ini tidak mencakup konfigurasi Storage, Auth settings, secrets, Edge Functions, atau seluruh konfigurasi proyek.
+- Jangan menghapus subscriptions atau mengubah constraints sebelum ketergantungan aplikasi dan fungsi ditinjau.
+- Jangan mengaktifkan/mengubah kebijakan RLS tanpa menguji dengan dua akun terpisah.
+
+============================================================
+5. BATASAN DOKUMEN
+============================================================
+
+Dokumen ini merupakan catatan audit, bukan full database dump.
+Untuk backup yang dapat dipulihkan, diperlukan ekspor schema/data yang benar melalui Supabase CLI atau fasilitas backup yang sesuai.
+Jangan menganggap file ini sebagai backup Auth users, Storage objects, Edge Functions, secrets, atau konfigurasi proyek.

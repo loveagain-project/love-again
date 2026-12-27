@@ -1,0 +1,33 @@
+LOVE AGAIN — CHECKLIST UJI PANEL ADMIN
+
+Sebelum digunakan:
+1. Pastikan UUID admin adalah akun pemilik yang benar.
+2. Tinjau dan jalankan migrasi 001_social_verification_and_access.sql hanya setelah backup yang sesuai.
+3. Pastikan RLS profiles mengizinkan pemilik membaca semua profil dan mengubah kolom status akses.
+4. Buat dua akun uji terpisah; jangan memakai akun pengguna sungguhan untuk uji awal.
+
+Skenario:
+- Akun admin dapat melihat menu Admin & Verifikasi.
+- Akun biasa tidak dapat melihat atau membuka panel admin.
+- Akun baru berstatus pending tidak dapat masuk ke fitur aplikasi sampai diverifikasi.
+- Admin dapat mengubah pending menjadi verified.
+- Akun verified dapat masuk.
+- Admin dapat mengubah status menjadi not_following atau revoked.
+- Akun dengan status revoked ditolak pada login berikutnya.
+- Akun biasa tidak dapat mengubah access_status melalui browser/devtools atau API.
+- Pengguna tidak dapat membaca profil pengguna lain kecuali aturan akses yang memang diizinkan.
+
+Catatan:
+- Pemeriksaan follow Instagram/TikTok dilakukan manual oleh admin.
+- Jangan meminta password, OTP, token, atau akses login media sosial.
+- Panel saat ini belum memaksa logout realtime untuk sesi yang sedang aktif.
+
+
+AUDIT LANJUTAN — BATAS KEAMANAN YANG WAJIB DITUNTASKAN
+1. UUID pemilik yang dipakai di app.js dan migrasi SQL sama-sama hardcoded dari snapshot. Konfirmasi bahwa UUID tersebut benar-benar akun pemilik yang masih aktif sebelum migrasi dijalankan.
+2. Menyembunyikan menu admin di browser bukan kontrol keamanan. Policy RLS dan trigger database adalah pengaman sebenarnya; uji langsung menggunakan akun biasa.
+3. Pemeriksaan access_status saat login saja belum cukup untuk pencabutan akses yang sedang aktif. Perlu penegakan di backend/RLS untuk operasi data dan mekanisme sesi aktif.
+4. Kebijakan SELECT admin pada profiles harus diuji bersama policy lama; RLS policies permissive dapat digabung dengan OR. Pastikan pengguna biasa tidak memperoleh akses tambahan.
+5. Uji trigger sinkronisasi metadata pada pendaftaran baru, termasuk konfigurasi konfirmasi email. Pastikan trigger handle_new_user dan zz_sync_signup_social_handles berjalan pada urutan yang diharapkan.
+6. Jangan menyimpan informasi status follow sebagai hasil otomatis; keputusan tetap manual oleh pemilik.
+7. Belum ada migrasi yang dijalankan pada Supabase dan belum ada uji live.

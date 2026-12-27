@@ -1,0 +1,13 @@
+LOVE AGAIN — SPESIFIKASI WAJIB TES BAHASA CINTA
+
+- 60 pertanyaan untuk setiap pengguna.
+- 30 pertanyaan tentang cara menerima kasih sayang.
+- 30 pertanyaan tentang cara memberikan kasih sayang.
+- Lima kategori: Words of Affirmation, Quality Time, Receiving Gifts, Acts of Service, Physical Touch (dengan persetujuan).
+- Pertanyaan harus berbentuk situasi yang beragam, bukan pengulangan kalimat dengan pilihan jawaban yang sama.
+- Hasil masing-masing orang dihitung terpisah.
+- Hasil pasangan baru dibandingkan setelah kedua orang menyelesaikan tes.
+- Tampilkan persentase kelima kategori dan perbandingan kebutuhan menerima vs cara memberi.
+- Hasil adalah bahan refleksi, bukan diagnosis atau label kecocokan.
+- Retake tersedia setiap tiga bulan.
+- Versi prototipe lama yang menampilkan 15 pertanyaan belum memenuhi spesifikasi ini.
