@@ -1,0 +1,53 @@
+Status: WORKSPACE AWAL — BELUM FINAL.
+
+Paket ini mengumpulkan prototipe terakhir, konfigurasi Supabase yang diberikan, dan catatan audit/backup. Integrasi backend, migrasi database, pengujian RLS, fitur AI, dan penyelesaian seluruh fitur final masih harus dikerjakan.
+
+PEMBARUAN SALINAN KERJA — AUTENTIKASI (BELUM DIUJI LIVE)
+- Ditambahkan halaman masuk dan daftar akun berbasis Supabase Auth.
+- Pendaftaran mengirim display_name ke metadata Auth; trigger handle_new_user di database diharapkan membuat profiles.
+- Setelah sesi terdeteksi, pengguna diarahkan ke pilihan mode Single/Couple.
+- Login, konfirmasi email, dan pembacaan profil tetap wajib diuji di browser dengan akun uji.
+- Belum ada perubahan SQL atau perubahan pada proyek Supabase.
+
+CATATAN WAJIB TES BAHASA CINTA
+- Target 60 pertanyaan per orang: 30 cara menerima dan 30 cara memberikan kasih sayang.
+- Lima kategori: kata-kata afirmasi, waktu berkualitas, menerima hadiah, tindakan pelayanan, dan sentuhan fisik yang disepakati.
+- Situasi dan pilihan jawaban harus beragam; hasil dua akun baru dibandingkan setelah keduanya selesai.
+- Angka 15 pada prototipe lama bukan spesifikasi final.
+
+PEMBARUAN TERBARU — 27 DESEMBER 2026
+- Form pendaftaran salinan kerja meminta username Instagram dan TikTok untuk pemeriksaan manual.
+- Username disertakan pada metadata pendaftaran Supabase Auth.
+- Draft migrasi SQL menambahkan kolom username, status verifikasi, timestamp pemeriksaan, dan alasan pencabutan.
+- Draft SQL menyiapkan perlindungan agar akun biasa tidak dapat mengubah status akses.
+- Panduan admin manual dan spesifikasi wajib Tes Bahasa Cinta 60 pertanyaan sudah ditambahkan ke docs.
+- Migrasi SQL BELUM dijalankan pada proyek Supabase.
+- Panel admin visual, pencabutan realtime, dan pengujian dua akun belum selesai.
+- Tes Bahasa Cinta di tampilan aplikasi BELUM diperbarui menjadi 60 pertanyaan; spesifikasi sudah dicatat sebagai persyaratan wajib.
+
+PEMBARUAN PANEL ADMIN — SALINAN KERJA
+- Ditambahkan halaman Admin & Verifikasi yang hanya ditampilkan untuk UUID pemilik yang tercatat pada audit.
+- Panel menampilkan profil dan username Instagram/TikTok; admin dapat mengubah status pending, verified, not_following, atau revoked.
+- Panel membaca dan mengubah public.profiles melalui Supabase client; seluruh izin tetap bergantung pada migrasi SQL dan RLS.
+- Akun non-pemilik dengan status selain verified ditahan pada layar autentikasi; revoked diberi pesan pencabutan akses.
+- Perubahan ini baru pemeriksaan sintaks dan pemeriksaan kode statis. Belum diuji terhadap proyek Supabase langsung.
+- Akses aktif yang sedang terbuka belum diputus secara realtime; perlu pemeriksaan berkala/Realtime atau Edge Function sebelum dianggap penegakan akses penuh.
+- Admin UUID masih ditetapkan pada ID pemilik dari snapshot audit; wajib dikonfirmasi sebelum migrasi diterapkan.
+
+
+AUDIT KEAMANAN LANJUTAN — 27 DESEMBER 2026
+- app.js lolos node --check. Ini hanya memvalidasi sintaks, bukan keberhasilan integrasi.
+- Ditemukan bahwa panel admin memakai UUID pemilik hardcoded yang sama dengan draft SQL. UUID wajib dikonfirmasi sebelum migrasi diterapkan.
+- Menu admin yang disembunyikan di frontend bukan kontrol keamanan; proteksi harus diuji melalui RLS dan trigger database.
+- Pengecekan access_status pada saat login belum cukup untuk mencabut akses sesi yang sudah aktif. Backend harus membatasi operasi data dan sesi aktif perlu mekanisme pencabutan.
+- Migrasi sosial belum dijalankan. Tidak ada perubahan pada proyek Supabase.
+- Tes Bahasa Cinta masih prototipe 15 pertanyaan; target 60 (30 menerima + 30 memberi) tetap wajib dan belum diimplementasikan.
+
+
+PENYESUAIAN KEBIJAKAN DUKUNGAN KREATOR — 27 DESEMBER 2026
+- Bahasa pendaftaran diubah menjadi ajakan yang hangat, bukan ancaman.
+- Akun baru berstatus active secara default; tidak menunggu pemeriksaan follow untuk mulai menggunakan aplikasi.
+- Pemeriksaan follow tetap manual dan dilakukan setelah pengguna dapat masuk. Pengingat disampaikan terlebih dahulu.
+- Status panel admin disederhanakan menjadi active, revoked, dan banned.
+- Draft SQL dan panduan admin disesuaikan; migrasi belum dijalankan dan belum diuji pada Supabase live.
+- Status banned di profil belum cukup untuk memblokir email pada Supabase Auth; penegakan backend masih harus dibangun.

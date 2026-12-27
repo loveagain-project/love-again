@@ -1,0 +1,7 @@
+LOVE AGAIN — Relationship Discovery Journey
+
+Ganti index.html, app.js, styles.css dan folder assets pada folder proyek dengan versi dalam paket ini. Jangan ganti supabase-config.js.
+
+Pembaruan: profil diri (foto, nama panggilan, bio) diminta saat pertama membuka; 12 aktivitas Kenalan Lagi terhubung dalam satu perjalanan; progres dan jawaban demo disimpan lokal di browser.
+
+Catatan: belum tersinkron ke Supabase atau akun pasangan. Aktivitas saat ini berupa prototipe lokal; chat, undangan email, dan penyimpanan lintas perangkat belum aktif. Legal & pricing dari paket sebelumnya tetap ada di file ini.

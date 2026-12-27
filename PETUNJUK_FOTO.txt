@@ -1,0 +1,6 @@
+1. Ekstrak ZIP.
+2. Salin index.html, app.js, styles.css dan folder assets ke folder proyek LOVE AGAIN, timpa file lama.
+3. Pertahankan supabase-config.js.
+4. Jalankan Live Server dan refresh dengan Command+Shift+R.
+
+Saat pertama membuka aplikasi pada perangkat ini, pilih foto pasangan dan nama panggilan. Foto disimpan di localStorage browser untuk prototype, belum ke Supabase/online. Lima foto lain digunakan sebagai kartu hiburan di fitur Kenalan Lagi.
